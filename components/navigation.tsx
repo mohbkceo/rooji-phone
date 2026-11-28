@@ -155,14 +155,8 @@ export function AdminWayfinding({title}: {title: string}) {
  </div>;
 }
 
-export function ShopUtilityLink({href, label, children}: {href: string; label: string; children: React.ReactNode}) {
+export function ShopUtilityLink({href, label, children, className = ''}: {href: string; label: string; children: React.ReactNode; className?: string}) {
  const path = usePathname();
  const active = href === '/compte' ? ['/compte', '/connexion', '/inscription'].includes(path) : path === href;
- const searchHere = href === '/catalogue#recherche' && path === '/catalogue';
- return <Link className="icon-link" href={searchHere ? '#recherche' : href} aria-label={label} aria-current={path === href ? 'page' : undefined} data-active={active || undefined} onNavigate={() => {
-  if (searchHere) requestAnimationFrame(() => {
-   document.getElementById('recherche')?.scrollIntoView();
-   document.querySelector<HTMLInputElement>('#recherche input[type="search"]')?.focus({preventScroll: true});
-  });
- }}>{children}</Link>;
+ return <Link className={'icon-link ' + className} href={href} prefetch={false} aria-label={label} aria-current={path === href ? 'page' : undefined} data-active={active || undefined}>{children}</Link>;
 }

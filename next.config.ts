@@ -3,6 +3,7 @@ const config: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   serverExternalPackages: ['sharp'],
+  images: {localPatterns: [{pathname: '/media/*/1440.png', search: ''}]},
   experimental: {serverActions: {bodySizeLimit: '18mb'}},
   async headers() {
     return [

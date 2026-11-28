@@ -8,5 +8,5 @@ export function animateNavigation(element: HTMLElement, direction: MotionDirecti
  return element.animate([
   {opacity: .92, transform: `translateX(${offset}px)`},
   {opacity: 1, transform: 'translateX(0)'},
- ], {duration: 200, easing: 'cubic-bezier(.2,.65,.3,1)'});
+ ], {duration: 200, easing: 'cubic-bezier(.16,1,.3,1)'});
 }

@@ -25,9 +25,10 @@ export default async function Page({params,searchParams}:{params:Promise<{ref:st
  const fresh=query.new==='1'&&!!validToken;
  const converted=req?.kind==='product'?get<Order>('SELECT * FROM orders WHERE request_id=?',req.id):undefined;
  const pickup=order?.delivery==='pickup'?settings().address:'';
- return <div className="shell page narrow">
+ const events=history(record.id);
+ return <div className="shell page narrow tracking-page">
   {order&&fresh&&<ClearCart reference={ref}/>}
-  <BackLink fallback="/suivi">Retour au suivi</BackLink><Breadcrumb items={[{label:'Suivi',href:'/suivi'},{label:ref}]}/><span className="eyebrow">{fresh?'ENREGISTRÉ':req?.kind==='repair'?'SUIVI RÉPARATION':req?'SUIVI DEMANDE':'SUIVI COMMANDE'}</span>
+  <BackLink fallback="/suivi">Retour au suivi</BackLink><Breadcrumb items={[{label:'Suivi',href:'/suivi'},{label:ref}]}/>
   <h1>{fresh?(order?'Commande reçue.':'Demande reçue.'):(order?'Votre commande':req?.kind==='repair'?'Votre réparation':'Votre demande')}</h1>
   <section className="panel tracking-summary"><div className="section-head"><div><span className="muted">Référence</span><strong className="reference">{ref}</strong></div><Badge state={record.state}/></div>
    {validToken&&<div className="actions"><CopyLink/></div>}{fresh&&<p className="muted">Conservez ce lien privé pour revenir ici.</p>}
@@ -40,6 +41,6 @@ export default async function Page({params,searchParams}:{params:Promise<{ref:st
    {req.decision&&<Badge state={req.decision==='accepted'?'Acceptée':'Refusée'}/>}
    {req.state==='Devis'&&!req.decision&&<div className="quote-actions">{[['yes','Accepter le devis'],['no','Refuser']].map(([decision,label])=><ActionForm key={decision} action={respondQuote} label={label}><input type="hidden" name="ref" value={ref}/><input type="hidden" name="token" value={validToken}/><input type="hidden" name="decision" value={decision}/><input type="hidden" name="version" value={req.updated}/></ActionForm>)}</div>}
   </section>}
-  <section className="panel account-section"><h2>Historique</h2><ol className="timeline">{history(record.id).map((h,i)=><li key={i}><strong>{h.state}</strong><time dateTime={h.created}>{formatDate(h.created)}</time>{h.note&&<p>{h.note}</p>}</li>)}</ol></section>
+  <section className="panel account-section"><h2>Historique</h2>{events.length?<ol className="timeline">{events.map((h,i)=><li key={i} aria-current={i===0?'step':undefined}><strong>{h.state}</strong><time dateTime={h.created}>{formatDate(h.created)}</time>{h.note&&<p>{h.note}</p>}</li>)}</ol>:<p className="muted mb-0">Aucune mise à jour pour le moment.</p>}</section>
  </div>;
 }

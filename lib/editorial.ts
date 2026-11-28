@@ -5,3 +5,17 @@ export const photos:Record<string,{asset:string;alt:string;file:string;author:st
  montres:{asset:'/photos/watch.png',alt:'Apple Watch Series 8',file:'Apple_Watch_Series_8.jpg',author:'iGeeksBlog',license:'CC BY-SA 4.0',licensePath:'by-sa/4.0'},
  reparation:{asset:'/photos/repair.png',alt:'Vue interne d’un iPhone 6s Plus démonté',file:'Apple-iPhone-6S-Plus-Inside.jpg',author:'Evan-Amos',license:'Domaine public',licensePath:''},
 };
+
+export const campaign = {
+ phone: {
+  alt: 'Gros plan sur les objectifs d’un iPhone éclairé en bleu',
+  author: 'Nacevski Nikola',
+  source: 'https://www.pexels.com/photo/back-of-a-apple-iphone-pro-13939986/',
+ },
+ workshop: {
+  asset: '/photos/campaign-repair.webp',
+  alt: 'Technicien examinant un smartphone ouvert sous un microscope',
+  author: 'Tima Miroshnichenko',
+  source: 'https://www.pexels.com/photo/a-person-repairing-a-smartphone-6754839/',
+ },
+};

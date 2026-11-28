@@ -75,8 +75,11 @@ try{
  }
  assert.ok(ready,logs);
  const home=await get('/');
- assert.match(home,/La technologie, simplement/);
- assert.match(home,/\/photos\/phone-640.png/);
+ assert.match(home,/<h1[^>]*><span>La tech\.<\/span>\s*<span>À votre façon\.<\/span><\/h1>/);
+ assert.match(home,/\/photos\/campaign-phone-mobile-480\.webp/);
+ const campaignPhoto=await request('/photos/campaign-phone-800.webp');
+ assert.equal(campaignPhoto.status,200);
+ assert.match(campaignPhoto.headers.get('content-type'),/image\/webp/);
  const png=await request('/photos/phone-640.png');
  assert.equal(png.status,200);
  assert.match(png.headers.get('content-type'),/image\/png/);
@@ -123,6 +126,9 @@ try{
  assert.equal(graph[1].hasVariant[1].offers.availability,'https://schema.org/OutOfStock');
  assert.ok(productPage.includes(origin+productPath));
  assert.match((await request('/media/'+asset+'/640.png')).headers.get('content-type'),/image\/png/);
+ const optimizedPhoto=await request('/_next/image?url='+encodeURIComponent('/media/'+asset+'/1440.png')+'&w=384&q=75',{headers:{accept:'image/webp'}});
+ assert.equal(optimizedPhoto.status,200);
+ assert.match(optimizedPhoto.headers.get('content-type'),/image\/webp/);
  assert.match(await get('/catalogue?q=Smartphone&marque=Test%20HTTP&min=28000&max=30000&stock=1'),/Smartphone vérifié HTTP/);
  const sitemap=await get('/sitemap.xml');
  assert.ok(sitemap.includes(origin+productPath));
